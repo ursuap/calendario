@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Nunito', sans-serif;
+}
+
+.calendar {
+  width: 320px;
+  padding: 24px;
+  border-radius: 28px;
+  background: white;
+}
+
+.month {
+  font-size: 24px;
+  font-weight: 700;
+  color: #f48db9;
+  margin-bottom: 18px;
+}
+
+.weekdays, .days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.weekdays div {
+  text-align: center;
+  font-size: 10px;
+  color: #b9a0ad;
+  font-weight: 700;
+}
+
+.days div {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #555;
+}
+
+.today {
+  background: #f48db9;
+  color: white !important;
+  font-weight: 700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calendar">
+  <div class="month" id="month"></div>
+
+  <div class="weekdays">
+    <div>L</div>
+    <div>M</div>
+    <div>X</div>
+    <div>J</div>
+    <div>V</div>
+    <div>S</div>
+    <div>D</div>
+  </div>
+
+  <div class="days" id="days"></div>
+</div>
+
+<script>
+const monthNames = [
+  "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+  "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+];
+
+const now = new Date();
+
+const year = now.getFullYear();
+const month = now.getMonth();
+const today = now.getDate();
+
+document.getElementById("month").innerText =
+  monthNames[month] + " " + year;
+
+const firstDay = new Date(year, month, 1);
+let startDay = firstDay.getDay();
+
+startDay = startDay === 0 ? 6 : startDay - 1;
+
+const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+const daysContainer = document.getElementById("days");
+
+for (let i = 0; i < startDay; i++) {
+  const empty = document.createElement("div");
+  daysContainer.appendChild(empty);
+}
+
+for (let day = 1; day <= daysInMonth; day++) {
+  const dayElement = document.createElement("div");
+
+  dayElement.innerText = day;
+
+  if (day === today) {
+    dayElement.classList.add("today");
+  }
+
+  daysContainer.appendChild(dayElement);
+}
+</script>
+
+</body>
+</html>
